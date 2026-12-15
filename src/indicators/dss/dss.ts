@@ -32,9 +32,14 @@ export type DssEventParams = DssParams & {
   oversold?: number;
 };
 
-type DssLevels = { overbought: number; oversold: number };
+export type DssLevels = { overbought: number; oversold: number };
 
-const resolveDssLevels = (params: DssEventParams = {}): DssLevels => {
+/**
+ * The zone levels `detectEvents` decides its level crossings by, resolved the same way from the same params: what a
+ * chart draws as the DSS overbought/oversold lines so they match the events. Throws a RangeError unless
+ * 0 < oversold < overbought < 100.
+ */
+export const resolveDssLevels = (params: DssEventParams = {}): DssLevels => {
   const overbought = params.overbought ?? OVERBOUGHT_LEVEL;
   const oversold = params.oversold ?? OVERSOLD_LEVEL;
   if (!isFiniteNumber(overbought) || !isFiniteNumber(oversold) || oversold <= 0 || overbought >= 100 || oversold >= overbought) {
