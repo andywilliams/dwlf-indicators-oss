@@ -193,7 +193,7 @@ describe('DSS.resolveDssLevels: the levels the level events are detected by', ()
     expect(resolveDssLevels({ overbought: 75, oversold: 25 })).toEqual({ overbought: 75, oversold: 25 });
   });
 
-  it('refuses levels detectEvents refuses', () => {
+  it('refuses invalid levels with the RangeError detectEvents raises (on any candles)', () => {
     expect(() => resolveDssLevels({ overbought: 20, oversold: 80 })).toThrow(RangeError);
     expect(() => resolveDssLevels({ overbought: 100 })).toThrow(RangeError);
     expect(() => resolveDssLevels({ oversold: 0 })).toThrow(RangeError);
