@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { flatCandles } from '../../../test/fixtures/candles.edgecases';
 import { smallCandles } from '../../../test/fixtures/candles.small';
-import { computeDSS, detectEvents, getEventDefinitions } from './dss';
+import { computeDSS, detectEvents, getEventDefinitions, resolveDssLevels } from './dss';
 import { initDSS, updateDSS } from './dss.state';
 
 describe('DSS.computeDSS', () => {
@@ -183,5 +183,19 @@ describe('DSS incremental state', () => {
     const first = result.dss.at(0);
 
     expect(first?.v).toBe(50);
+  });
+});
+
+describe('DSS.resolveDssLevels: the levels the level events are detected by', () => {
+  it('defaults to 80/20, and takes the same overrides detectEvents does', () => {
+    expect(resolveDssLevels()).toEqual({ overbought: 80, oversold: 20 });
+    expect(resolveDssLevels({ length: 9, smooth1: 5, signal: 3 })).toEqual({ overbought: 80, oversold: 20 });
+    expect(resolveDssLevels({ overbought: 75, oversold: 25 })).toEqual({ overbought: 75, oversold: 25 });
+  });
+
+  it('refuses levels detectEvents refuses', () => {
+    expect(() => resolveDssLevels({ overbought: 20, oversold: 80 })).toThrow(RangeError);
+    expect(() => resolveDssLevels({ overbought: 100 })).toThrow(RangeError);
+    expect(() => resolveDssLevels({ oversold: 0 })).toThrow(RangeError);
   });
 });

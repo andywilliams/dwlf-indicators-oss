@@ -30,6 +30,7 @@ const bb = Bollinger.computeBollingerBands(candles, { length: 20, standardDeviat
 
 // Detect events
 const dssEvents = DSS.detectEvents(candles);
+const { overbought, oversold } = DSS.resolveDssLevels(); // the 80/20 lines the level events cross
 const emaEvents = EMA.detectEvents(candles, { length: 8 });
 ```
 
